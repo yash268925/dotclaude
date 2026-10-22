@@ -96,7 +96,7 @@ Claude Code 上で実行する。
 | --- | --- |
 | `scripts/deny-broad-search.py` (PreToolUse / Bash) | `/`、`~`、`$HOME`、`/Users/<name>`、`/usr` などトップレベルを起点にした `find` / `grep -r` / `rg` / `fd` / `ag` / `du` / `ls -R` / `tree` / `eza -R` などを拒否する。起点の省略や相対パスは、作業ディレクトリがこれらの場合も拒否する |
 
-`deny-broad-search.py` は python3 の標準ライブラリだけで動く。複合コマンド (`;` `&&` `||` `|`)、コマンド置換、`bash -c`、`sudo` / `env` / `xargs` などの前置を分解して各コマンドを検査し、文字列リテラル、ヒアドキュメントの本文、`git grep` は対象にしない。`gfind` / `ggrep` / `ugrep` / `eza` / `exa` も対象とする。相対パスと起点の省略は、hook 入力の `cwd` と同一コマンド内の `cd` を追って解決する (`cd ~ && rg foo`、`find ../..` など)。解決できないパスは許可する。拒否時は代替手段 (探索範囲の限定、Glob / Grep ツール、ユーザーへの確認) を理由文で示す。入力が想定外の場合は許可側に倒す。
+`deny-broad-search.py` は python3 の標準ライブラリだけで動く。複合コマンド (`;` `&&` `||` `|`)、コマンド置換、`bash -c`、`sudo` / `env` / `xargs` などの前置を分解して各コマンドを検査し、文字列リテラル、ヒアドキュメントの本文、`git grep` は対象にしない。`gfind` / `ggrep` / `ugrep` / `eza` / `exa` も対象とする。相対パスと起点の省略は、hook 入力の `cwd` と同一コマンド内の `cd` を追って解決する (`cd ~ && rg foo`、`find ../..` など)。解決できないパスは許可する。拒否時は代替手段 (探索範囲の限定、プロジェクト内を起点にした `rg` / `rg --files` / `find`、ユーザーへの確認) を理由文で示す。入力が想定外の場合は許可側に倒す。
 
 ## agents
 
