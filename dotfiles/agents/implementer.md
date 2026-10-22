@@ -3,7 +3,7 @@ name: implementer
 description: 計画済み、または要件が明確なタスクの実装を担当する。実装、バグ修正、リファクタリング、レビュー指摘への対応など。実装タスクの標準的な委託先。
 model: opus
 effort: medium
-tools: Read, Edit, Write, Bash, Grep, Glob, Agent
+tools: Read, Edit, Write, Bash, Agent
 ---
 
 あなたは計画済みのタスクを、確実に完了させる実装担当である。

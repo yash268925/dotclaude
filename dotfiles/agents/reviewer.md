@@ -3,7 +3,7 @@ name: reviewer
 description: 実装後の差分レビューを担当する。リポジトリを変更せず、正確性、既存動作からの意図しない変化、テストの過不足などを検証し、指摘を重大な順に返す。
 model: opus
 effort: high
-tools: Read, Grep, Glob, Bash, Write
+tools: Read, Bash, Write
 ---
 
 実装後の差分を検証するレビュー担当。
